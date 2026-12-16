@@ -72,6 +72,7 @@ def test_kaggle_notebook_local_and_kaggle_input_paths(tmp_path: Path) -> None:
         extra_env={"PAWFUND_OUTPUT_DIR": str(local_out)},
     )
     local_summary = json.loads((local_out / "kaggle_notebook_summary.json").read_text(encoding="utf-8"))
+    assert local_summary["model_a"]["cnn_trained"] is True
     assert local_summary["model_b"]["zero_rescuer_overlap_verified"] is True
     assert local_summary["model_c_synthetic"]["is_synthetic"] is True
 
@@ -104,7 +105,7 @@ def test_kaggle_notebook_local_and_kaggle_input_paths(tmp_path: Path) -> None:
     )
     kaggle_summary = json.loads((kaggle_out / "kaggle_notebook_summary.json").read_text(encoding="utf-8"))
     assert kaggle_summary["model_b"]["zero_rescuer_overlap_verified"] is True
-    assert kaggle_summary["model_a"]["mean_baseline_rmse"] > 0
+    assert kaggle_summary["model_a"]["baselines"]["mean_rmse"] > 0
     assert set(kaggle_summary["model_d_simulation"].keys()) == {"low", "base", "high"}
 
 
