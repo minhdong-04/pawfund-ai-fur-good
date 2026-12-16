@@ -5,7 +5,7 @@
  *  - adoption.onnx (0.38 MB): 26 numeric pet features -> P(AdoptionSpeed == 4)
  */
 
-import * as ort from "onnxruntime-web";
+import type * as OrtType from "onnxruntime-web";
 
 export interface ModelConfig {
   adoption_feature_names: string[];
@@ -53,13 +53,20 @@ export interface PetProfileInput {
   rescuerListingCount?: number | "";
 }
 
+let ortPromise: Promise<typeof OrtType> | null = null;
 let configPromise: Promise<ModelConfig> | null = null;
-let pawSessionPromise: Promise<ort.InferenceSession> | null = null;
-let adoptSessionPromise: Promise<ort.InferenceSession> | null = null;
+let pawSessionPromise: Promise<OrtType.InferenceSession> | null = null;
+let adoptSessionPromise: Promise<OrtType.InferenceSession> | null = null;
 
-function initOrtEnv(): void {
-  ort.env.wasm.wasmPaths = "/ort/";
-  ort.env.wasm.numThreads = 1;
+async function getOrt(): Promise<typeof OrtType> {
+  if (!ortPromise) {
+    ortPromise = import("onnxruntime-web/wasm").then((mod) => {
+      mod.env.wasm.wasmPaths = "/ort/";
+      mod.env.wasm.numThreads = 1;
+      return mod as unknown as typeof OrtType;
+    });
+  }
+  return ortPromise;
 }
 
 export async function loadModelConfig(): Promise<ModelConfig> {
@@ -72,9 +79,9 @@ export async function loadModelConfig(): Promise<ModelConfig> {
   return configPromise;
 }
 
-async function getPawSession(): Promise<ort.InferenceSession> {
+async function getPawSession(): Promise<OrtType.InferenceSession> {
   if (!pawSessionPromise) {
-    initOrtEnv();
+    const ort = await getOrt();
     pawSessionPromise = ort.InferenceSession.create("/models/pawpularity.onnx", {
       executionProviders: ["wasm"],
     });
@@ -82,9 +89,9 @@ async function getPawSession(): Promise<ort.InferenceSession> {
   return pawSessionPromise;
 }
 
-async function getAdoptSession(): Promise<ort.InferenceSession> {
+async function getAdoptSession(): Promise<OrtType.InferenceSession> {
   if (!adoptSessionPromise) {
-    initOrtEnv();
+    const ort = await getOrt();
     adoptSessionPromise = ort.InferenceSession.create("/models/adoption.onnx", {
       executionProviders: ["wasm"],
     });
@@ -123,10 +130,11 @@ function buildPhotoTips(flags: Record<string, number>): string[] {
 }
 
 async function imageFileToTensor(
+  ort: typeof OrtType,
   file: File,
   mean: [number, number, number],
   std: [number, number, number]
-): Promise<{ tensor: ort.Tensor; previewUrl: string }> {
+): Promise<{ tensor: OrtType.Tensor; previewUrl: string }> {
   if (!file.type.startsWith("image/") && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name)) {
     throw new Error(`"${file.name}" is not a supported image file (use JPG, PNG, or WebP).`);
   }
@@ -171,8 +179,11 @@ async function imageFileToTensor(
 }
 
 export async function scorePhotoInBrowser(file: File): Promise<PhotoScoreResult> {
-  const [cfg, session] = await Promise.all([loadModelConfig(), getPawSession()]);
-  const { tensor, previewUrl } = await imageFileToTensor(file, cfg.imagenet_mean, cfg.imagenet_std);
+  if (!file.type.startsWith("image/") && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name)) {
+    throw new Error(`"${file.name}" is not a supported image file (use JPG, PNG, or WebP).`);
+  }
+  const [ort, cfg, session] = await Promise.all([getOrt(), loadModelConfig(), getPawSession()]);
+  const { tensor, previewUrl } = await imageFileToTensor(ort, file, cfg.imagenet_mean, cfg.imagenet_std);
   const outputs = await session.run({ image: tensor });
 
   const scoreArr = outputs.pawpularity_score.data as Float32Array;
@@ -218,7 +229,7 @@ export function estimateMonthlyCareUsd(
 export async function scorePetProfileInBrowser(
   input: PetProfileInput
 ): Promise<{ riskScore: number; estimatedMonthlyCareUsd: number }> {
-  const [cfg, session] = await Promise.all([loadModelConfig(), getAdoptSession()]);
+  const [ort, cfg, session] = await Promise.all([getOrt(), loadModelConfig(), getAdoptSession()]);
 
   const age = safeNum(input.ageMonths, 12, 0);
   const qty = safeNum(input.quantity, 1, 1);
