@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Rescue cat illustration 2">
+  <rect width="240" height="180" rx="16" fill="#DBEAFE"/>
+  <polygon points="78,86 72,38 112,64" fill="#1E3A8A"/>
+  <polygon points="162,86 168,38 128,64" fill="#1E3A8A"/>
+  <circle cx="120" cy="98" r="44" fill="#2563EB"/>
+  <circle cx="104" cy="92" r="6" fill="#1F2937"/>
+  <circle cx="136" cy="92" r="6" fill="#1F2937"/>
+  <circle cx="106" cy="90" r="2" fill="#FFFFFF"/>
+  <circle cx="138" cy="90" r="2" fill="#FFFFFF"/>
+  <polygon points="114,104 126,104 120,111" fill="#FDA4AF"/>
+  <path d="M112 117 Q120 123 128 117" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <line x1="72" y1="104" x2="96" y2="107" stroke="#1F2937" stroke-width="2"/>
+  <line x1="72" y1="114" x2="96" y2="113" stroke="#1F2937" stroke-width="2"/>
+  <line x1="168" y1="104" x2="144" y2="107" stroke="#1F2937" stroke-width="2"/>
+  <line x1="168" y1="114" x2="144" y2="113" stroke="#1F2937" stroke-width="2"/>
+</svg>

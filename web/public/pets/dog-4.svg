@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Rescue dog illustration 4">
+  <rect width="240" height="180" rx="16" fill="#FCE7F3"/>
+  <ellipse cx="78" cy="72" rx="22" ry="38" transform="rotate(-18 78 72)" fill="#831843"/>
+  <ellipse cx="162" cy="72" rx="22" ry="38" transform="rotate(18 162 72)" fill="#831843"/>
+  <circle cx="120" cy="96" r="46" fill="#DB2777"/>
+  <ellipse cx="120" cy="112" rx="26" ry="20" fill="#FFFBEB"/>
+  <circle cx="103" cy="88" r="6" fill="#1F2937"/>
+  <circle cx="137" cy="88" r="6" fill="#1F2937"/>
+  <circle cx="105" cy="86" r="2" fill="#FFFFFF"/>
+  <circle cx="139" cy="86" r="2" fill="#FFFFFF"/>
+  <ellipse cx="120" cy="105" rx="9" ry="6" fill="#1F2937"/>
+  <path d="M111 116 Q120 124 129 116" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

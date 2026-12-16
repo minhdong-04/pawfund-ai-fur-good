@@ -1,0 +1,29 @@
+# Competition data: must NOT be redistributed (see Rules B.4)
+petfinder-adoption-prediction/
+petfinder-pawpularity-score/
+
+# Secrets
+.env
+.env.*
+.dev.vars
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / web
+node_modules/
+web/.next/
+web/out/
+web/public/ort/
+.wrangler/
+
+# Artifacts & local generated synthetic CSVs
+data/synthetic/
+reports/
+*.pt
+*.ckpt

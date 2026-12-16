@@ -1,0 +1,11 @@
+name = "pawfund-worker"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+[vars]
+DEMO_DAILY_QUOTA = "500"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pawfund-db"
+database_id = "local-dev-pawfund-db"
