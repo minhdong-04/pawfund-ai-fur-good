@@ -13,8 +13,8 @@ Validated against the live Kaggle `Create Writeup` form limits (`Mar 1, 2027 06:
 - **Media Gallery**:
   - **YouTube Video** *(Public or Unlisted, <= 3 min)*: upload `reports/demo_video/pawfund_demo_walkthrough.mp4` (2:48) to YouTube and paste URL
   - **Screenshots**: `reports/screenshots/01_photo_booster.png`, `02_sponsor_long_stayer.png`, `03_transparent_ledger.png`
-- **Project Description**: paste full text of `docs/WRITEUP.md` (<= 1,500 words; replace `<ADD_YOUR_GITHUB_REPO_URL>` and `<ADD_YOUR_CLOUDFLARE_PAGES_URL>` first)
+- **Project Description**: paste full text of `docs/WRITEUP.md` (<= 1,500 words; all real URLs and Kaggle GPU metrics already filled in)
 - **Attachments -> Project links**:
-  1. **Kaggle Code tab**: attach public `pawfund_kaggle` Notebook (after `Save & Run All` succeeds on Kaggle)
-  2. **External Link 1**: Live Working Demo URL (Cloudflare Pages / GitHub Pages)
-  3. **External Link 2**: Public GitHub Repository URL
+  1. **Kaggle Code tab**: `PawFund End-to-End ML Validation` (`https://www.kaggle.com/code/choechic/pawfund-end-to-end-ml-validation`)
+  2. **External Link 1**: `https://pawfund-ai-fur-good.pages.dev` (Live Working Demo — Cloudflare Pages Free)
+  3. **External Link 2**: `https://github.com/minhdong-04/pawfund-ai-fur-good` (Public GitHub Repository — MIT)

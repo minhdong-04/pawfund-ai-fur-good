@@ -303,8 +303,8 @@ Full breakdown in [`docs/COST_MODEL.md`](docs/COST_MODEL.md).
 - [ ] Team size `<= 5` merged before the deadline; submit **1 Writeup** (`<= 1,500` words, status **Submitted**).
 - [ ] Upload cover image, product screenshots, and **YouTube video `<= 3 min`** (Public or Unlisted) to Media Gallery.
 - [ ] Attach public `notebooks/pawfund_kaggle.ipynb` under Project Files and confirm **Run All** succeeds on Kaggle.
-- [ ] Deploy static site (`web/out`) to Cloudflare Pages and `worker/` to Cloudflare Workers; keep live demo online through April 30, 2027.
-- [ ] Update `<ADD_YOUR_GITHUB_REPO_URL>` and `<ADD_YOUR_CLOUDFLARE_PAGES_URL>` in `docs/WRITEUP.md` before pasting into Kaggle.
+- [x] Push repository to GitHub (`https://github.com/minhdong-04/pawfund-ai-fur-good`) and deploy static demo (`https://pawfund-ai-fur-good.pages.dev`) on Cloudflare Pages free tier; keep live demo online through April 30, 2027.
+- [x] Verify `docs/WRITEUP.md` contains live GitHub, demo, and Kaggle Notebook links with zero placeholders.
 - [ ] Run `pytest tests/test_compliance.py -q` to verify zero secrets, zero `petfinder.my` calls, and zero tracked dataset files.
 
 ---

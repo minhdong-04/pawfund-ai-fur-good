@@ -1,4 +1,6 @@
 :root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --bg: #faf7f2;
   --surface: #ffffff;
   --surface-warm: #f4efe6;

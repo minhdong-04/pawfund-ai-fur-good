@@ -22,9 +22,9 @@ PetFinder.my, rescue shelters, and individual rescuers face two structural fundr
 
 Module 3 (Story Studio) was intentionally deferred to keep the deployed system lean and maintainable.
 
-- **Public GitHub Repository:** `<ADD_YOUR_GITHUB_REPO_URL>`
-- **Live Working Demo:** `<ADD_YOUR_CLOUDFLARE_PAGES_URL>` (publicly accessible with rate limits and `DEMO_DAILY_QUOTA`; if judge-only credentials are ever required, they will be placed in a separate private Kaggle Notebook shared with `Mongrel Jedi` and `Martyna Plomecka` rather than attached here)
-- **Public Kaggle Notebook:** `notebooks/pawfund_kaggle.ipynb` (attached under Project Files; runs end-to-end on `/kaggle/input/...` and local paths)
+- **Public GitHub Repository:** https://github.com/minhdong-04/pawfund-ai-fur-good
+- **Live Working Demo:** https://pawfund-ai-fur-good.pages.dev (publicly accessible on Cloudflare Pages free tier with zero paid APIs; if judge-only credentials are ever required, they will be placed in a separate private Kaggle Notebook shared with `Mongrel Jedi` and `Martyna Plomecka` rather than attached here)
+- **Public Kaggle Notebook:** https://www.kaggle.com/code/choechic/pawfund-end-to-end-ml-validation (attached under Project Links; verified end-to-end on Kaggle GPU T4 across both `/kaggle/input/...` datasets)
 
 ---
 
@@ -50,11 +50,11 @@ All models were trained and validated locally and packaged into our reproducible
 ### Model A — Pawpularity & Composition Flags (`Photo Booster`)
 - **Data:** `petfinder-pawpularity-score` (9,912 images, 12 binary flags, `Pawpularity` 1–100).
 - **Method:** Image-only `mobilenetv3_large_100` (`timm`, Apache-2.0) with a multi-task head predicting `Pawpularity/100` + 12 composition flags (flags are unavailable for fresh uploads, so inference uses pixels only). Exported to dynamic INT8 ONNX (`4.62 MB`, max absolute diff `0.030` vs. PyTorch).
-- **5-Fold StratifiedKFold (10 quantile bins) Results:**
+- **5-Fold StratifiedKFold (10 quantile bins) Results (verified on Kaggle GPU T4):**
   - Mean baseline RMSE: **20.5912**
-  - RidgeCV on 12 ground-truth flags RMSE: **20.5945**
-  - **Model A RMSE: 19.2736** | Spearman $\rho$: **0.3034** | Pairwise cover-selection accuracy: **60.4%** (10,000 OOF pairs).
-  - Subgroup RMSE: Cat proxy `17.00`, Dog proxy `21.03`, Blurred `19.49`, Collage `19.83`, Human `19.87`.
+  - RidgeCV on 12 ground-truth flags RMSE: **20.5916**
+  - **Model A CNN RMSE: 19.2756** | Spearman ρ: **0.3260** | Pairwise cover-selection accuracy: **61.56%** (10,000 OOF pairs; local RTX 3050 run: RMSE `19.2736`, Spearman `0.3034`, pairwise `60.4%`).
+  - Subgroup RMSE (Kaggle GPU): `Eyes_1` `18.87`, `Blur_1` `18.95`, `Human_1` `19.65`, `Collage_1` `20.30`.
 
 ### Model B — Long-Stayer Risk & Adoption Speed (`Sponsor-a-Long-Stayer`)
 - **Data:** `petfinder-adoption-prediction` (14,993 profiles, 5,595 unique `RescuerID`s).
@@ -66,7 +66,7 @@ All models were trained and validated locally and packaged into our reproducible
 | Majority-Class Baseline | 0.5000 | — | 0.2020 | 0.0000 |
 | Logistic Regression Baseline | 0.6810 | 0.4577 | 0.1850 | 0.2062 |
 | **LightGBM Full Research** | **0.7279** | **0.5182** | **0.1746** (ECE 0.0257) | **0.3469** |
-| **LightGBM Browser (26 features, ONNX)** | **0.7336** | **0.5106** | **0.1865** | — |
+| **LightGBM Browser (26 features, ONNX)** | **0.7336** (Kaggle: 0.7262) | **0.5106** (0.4972) | **0.1865** (0.1922) | 0.2990 |
 
 Subgroup fairness checks show balanced discrimination across Dogs (`0.730` AUC) and Cats (`0.725` AUC), while highlighting lower calibration accuracy on senior pets (`84m+`, mean predicted `0.264` vs. actual `0.350`) and zero-photo listings (`0.643` AUC)—reported openly so shelters do not treat scores as infallible.
 
